@@ -9,7 +9,7 @@ import "utils.output";
 build();
 
 export function build(){
-	tab list = tebasproject::runProcessWithOutput(tebastemplate::getResource("dotnetPath"), "", ["build", "/nologo", "/clp:NoSummary"]);
+	tab list = tebasproject::runProcessWithOutput(tebastemplate::getResource("dotnetPath"), "", ["build", "-nologo", "-clp:NoSummary;ForceNoAlign;DisableConsoleColor", "--tl:off"]);
 	if list.length == 0{
 		return 0;
 	}

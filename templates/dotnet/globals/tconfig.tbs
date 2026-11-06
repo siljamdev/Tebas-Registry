@@ -2,9 +2,14 @@ import stdlib;
 import tebas;
 import tebastemplate;
 
-tab validKeys = ["dotnetPath", "runDetached", "showMessages", "formatOutput"]; //List of valid configurable keys
-tab trueFalseKeys = ["runDetached", "showMessages", "formatOutput"]; //Add here keys that can only take true/false values
-tab keysDescription = ["Path to Dotnet executable", "If true, running/debugging will occur in another window", "If true, build output will show messages that arent warnings or errors", "If true, build output will have format"]; //In the same order as validKeys
+tab validKeys = ["dotnetPath", "runDetached", "showMessages", "useAnsiFormatting", "buildOutputFormat"]; //List of valid configurable keys
+tab trueFalseKeys = ["runDetached", "showMessages", "useAnsiFormatting"]; //Add here keys that can only take true/false values
+tab keysDescription = ["Path to Dotnet executable",
+	"If true, running/debugging will occur in another window",
+	"If true, build output will show messages that arent warnings or errors",
+	"If true, build output will use ANSI escape sequences to show format",
+	"Format for build output lines. Use %P% for project path, %F% for file path, %L% for line number, %C% for column number, %E% for error code, and %M% for message"
+]; //In the same order as validKeys
 
 if args.length == 1{
 	if args.0 == "list"{

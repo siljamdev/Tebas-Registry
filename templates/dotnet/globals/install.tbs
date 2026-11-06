@@ -8,6 +8,11 @@ author();
 company();
 csprojFile();
 
+//Recover old options
+if tebastemplate::getResource("formatOutput") == "true"{
+	tebastemplate::setResource("useAnsiFormatting", "true");
+}
+
 function genericExecutable(capitalizedName, name, resourceName, sharedName, testFirst){
 	//Previous template resources
 	tab pr = tebastemplate::getResource(resourceName);
