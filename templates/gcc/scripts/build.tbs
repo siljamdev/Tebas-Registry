@@ -12,6 +12,10 @@ export function build(){
 	tab out = "bin/" + tebasproject::getName();
 	tab exitCode = tebasproject::runProcess(tebastemplate::getResource("gccPath"), "", files + "-Iinclude" + "-o" + out^ + "@gcc.args");
 	
+	if(exitCode != "0"){
+		error("gcc exit code: " + exitCode);
+	}
+	
 	tebasproject::setResource("timesBuilt", stdnum::sum(tebasproject::getResource("timesBuilt"), "1"));
 	
 	return exitCode == "0";
@@ -21,7 +25,11 @@ export function buildDebug(){
 	tab files = tebasproject::folderListChildFiles("src", "*.c");
 	
 	tab out = "bin/" + tebasproject::getName();
-	tab exitCode = tebasproject::runProcess(tebastemplate::getResource("gccPath"), "", files + "-Iinclude" + "-g" + "-o" + out^ + "@gcc.args");
+	tab exitCode = tebasproject::runProcess(tebastemplate::getResource("gccPath"), "", files + "-Iinclude" + "-DDEBUG" + "-g" + "-o" + out^ + "@gcc.args");
+	
+	if(exitCode != "0"){
+		error("gcc exit code: " + exitCode);
+	}
 	
 	tebasproject::setResource("timesBuilt", stdnum::sum(tebasproject::getResource("timesBuilt"), "1"));
 	
@@ -34,7 +42,13 @@ export function buildPublish(version){
 	tebasproject::folderCreate("releases/" + version);
 	
 	tab out = "releases/" + version + "/" + tebasproject::getName();
-	tebasproject::runProcess(tebastemplate::getResource("gccPath"), "", files + "-Iinclude" + "-o" + out^ + "@gcc.args");
+	tab exitCode = tebasproject::runProcess(tebastemplate::getResource("gccPath"), "", files + "-Iinclude" + "-DRELEASE" + "-o" + out^ + "@gcc.args");
+	
+	if(exitCode != "0"){
+		error("gcc exit code: " + exitCode);
+	}
 	
 	tebasproject::setResource("timesBuilt", stdnum::sum(tebasproject::getResource("timesBuilt"), "1"));
+	
+	return exitCode == "0";
 }

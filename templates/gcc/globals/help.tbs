@@ -10,10 +10,10 @@ if args.length != 0{
 print(getName() + " template help");
 print("");
 print("Scripts:");
-print("  run                  Runs the project if build succeeds");
-print("  debug                Runs the project (with gdb if configured) and waits for user input if build succeeds");
+print("  run                  Builds and runs the project");
+print("  debug                Builds with DEBUG defined and runs the project (with gdb if configured) and waits for user input");
 print("  build                Builds the project");
-print("  publish <version>    Builds the project into the releases folder");
+print("  publish <version>    Builds the project with RELEASE defined into the releases folder");
 print("Globals:");
 print("  tconfig <key> <value>    Change the config. Use 'list' as key to get all valid keys, and 'see' to see the current config");
 print("  help                     This help menu");

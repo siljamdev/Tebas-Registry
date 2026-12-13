@@ -17,6 +17,10 @@ export function build(){
 	
 	showOutput(list.getTab(0) + list.getTab(1));
 	
+	if(exitCode != "0"){
+		error("dotnet exit code: " + exitCode);
+	}
+	
 	tebasproject::setResource("timesBuilt", stdnum::sum(tebasproject::getResource("timesBuilt"), "1"));
 	
 	return exitCode == "0";

@@ -77,7 +77,7 @@ function publishLine(line){
 	tab out = "releases/" + ver + "/" + tar;
 	tab list = tebasproject::runProcessWithOutput(tebastemplate::getResource("dotnetPath"), "", ["publish", "/nologo", "/clp:NoSummary", "-c", "Release", "-r", tar, "--output", out^] + comm);
 	if list.length == 0{
-		error("An error occured publishing line: " + line);
+		error("A tebas error occured publishing line: '" + line + "'");
 		return;
 	}
 	
@@ -88,7 +88,7 @@ function publishLine(line){
 	tebasproject::setResource("timesBuilt", stdnum::sum(tebasproject::getResource("timesBuilt"), "1"));
 	
 	if exitCode != "0"{
-		error("An error occured publishing line: " + line);
+		error("An error occured publishing line: '" + line + "'. dotnet exit code: " + exitCode);
 	}else{
 		built = 1;
 	}
