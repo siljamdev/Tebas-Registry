@@ -29,6 +29,7 @@ print("The source code .c, .cpp or .s files are expected to go in source/ and th
 print("The source code for PICA200 shaders .v.pica, .g.pica or .shlist files are expected to go in shaders/");
 print("All intermediate build files will go in build/");
 print("The generated .3dsx files will be in build/ as well");
+print("The bash executable provided through the config (bashPath) should have access to a 'make' process");
 print("");
 print("HOME menu banners are generated using bannertool. ");
 print("  Banner files are expected to go in banner/");

@@ -1,5 +1,4 @@
 import stdlib;
-import stdnum;
 import tebas;
 import tebasproject;
 import tebasplugin;

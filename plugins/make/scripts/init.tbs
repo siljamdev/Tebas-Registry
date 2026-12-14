@@ -1,0 +1,18 @@
+import stdlib;
+import tebas;
+import tebasproject;
+import tebasplugin;
+
+//makefile
+if !tebasproject::fileExists("Makefile"){
+	tebasproject::fileWriteLines("Makefile", getInitialMakefileLines());
+}
+
+function getInitialMakefileLines(){
+	tab p = tebasproject::getProperty("make.defaultMakefile");
+	if p{
+		return p;
+	}else{
+		return [];
+	}
+}

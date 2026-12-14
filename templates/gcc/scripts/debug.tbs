@@ -4,7 +4,7 @@ import tebasproject;
 import tebastemplate;
 import "scripts.build";
 
-if buildDebug(){
+if build("debug"){
 	runAndWait();
 }
 

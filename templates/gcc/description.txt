@@ -1,1 +1,1 @@
-Template that helps you create c projects with gcc
+Template to create c projects with gcc and incremental builds

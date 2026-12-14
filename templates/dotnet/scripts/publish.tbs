@@ -39,6 +39,10 @@ if !tebasproject::fileExists("releases/publish.args"){
 tab lines = tebasproject::fileReadLines("releases/publish.args");
 
 foreach line @ lines{
+	if line.trim()% <= 0 | line.trim()%.0 == "#"{ //Empty lines or Comments
+		continue;
+	}
+	
 	publishLine(line);
 }
 

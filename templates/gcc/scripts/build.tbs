@@ -1,48 +1,54 @@
 import stdlib;
+import stdregex;
 import stdnum;
+import paths;
 import tebas;
 import tebasproject;
 import tebastemplate;
 
-build();
+global whitespace = [" ", "	", "\n"];
 
-export function build(){
-	tab files = tebasproject::folderListChildFiles("src", "*.c");
+build("default");
+
+export function build(tar){
+	tab cfiles = tebasproject::folderListChildFiles("src", "*.c");
+	tab ofiles = [];
+	tab err = 0;
 	
-	tab out = "bin/" + tebasproject::getName();
-	tab exitCode = tebasproject::runProcess(tebastemplate::getResource("gccPath"), "", files + "-Iinclude" + "-o" + out^ + "@gcc.args");
+	tebasproject::folderCreate("obj/" + tar);
 	
-	if(exitCode != "0"){
-		error("gcc exit code: " + exitCode);
+	foreach cfile @ cfiles{
+		tab ofile = getOfile(tar, cfile);
+		if ofile == -1{
+			error("Invalid .o file for source: '" + cfile + "'");
+			return 0;
+		}
+		ofiles += ofile^;
+		tab dfile = getDfile(ofile);
+		
+		if ofileNeedsRegen(ofile, dfile){
+			err = err | !genOfile(tar, cfile, ofile, dfile);
+		}
+	}
+	
+	if err{
+		return 0;
 	}
 	
 	tebasproject::setResource("timesBuilt", stdnum::sum(tebasproject::getResource("timesBuilt"), "1"));
 	
-	return exitCode == "0";
-}
-
-export function buildDebug(){
-	tab files = tebasproject::folderListChildFiles("src", "*.c");
+	tebasproject::folderCreate("bin");
 	
-	tab out = "bin/" + tebasproject::getName();
-	tab exitCode = tebasproject::runProcess(tebastemplate::getResource("gccPath"), "", files + "-Iinclude" + "-DDEBUG" + "-g" + "-o" + out^ + "@gcc.args");
-	
-	if(exitCode != "0"){
-		error("gcc exit code: " + exitCode);
-	}
-	
-	tebasproject::setResource("timesBuilt", stdnum::sum(tebasproject::getResource("timesBuilt"), "1"));
-	
-	return exitCode == "0";
+	return link(tar^, ofiles, "bin/" + tebasproject::name);
 }
 
 export function buildPublish(version){
-	tab files = tebasproject::folderListChildFiles("src", "*.c");
+	tab cfiles = getCfiles();
 	
 	tebasproject::folderCreate("releases/" + version);
 	
 	tab out = "releases/" + version + "/" + tebasproject::getName();
-	tab exitCode = tebasproject::runProcess(tebastemplate::getResource("gccPath"), "", files + "-Iinclude" + "-DRELEASE" + "-o" + out^ + "@gcc.args");
+	tab exitCode = tebasproject::runProcess(tebastemplate::getResource("gccPath"), "", cfiles + "-Iinclude" + "-o" + out^ + readGccArgs("publish"));
 	
 	if(exitCode != "0"){
 		error("gcc exit code: " + exitCode);
@@ -51,4 +57,202 @@ export function buildPublish(version){
 	tebasproject::setResource("timesBuilt", stdnum::sum(tebasproject::getResource("timesBuilt"), "1"));
 	
 	return exitCode == "0";
+}
+
+function link(tar, ofiles, outexe){
+	tab exitCode = tebasproject::runProcess(tebastemplate::getResource("gccPath"), "", ofiles + "-o" + outexe^ + readGccArgs((tar + ".linker")^));
+	
+	if(exitCode != "0"){
+		error("gcc exit code: " + exitCode);
+	}
+	
+	return exitCode == "0";
+}
+
+//source files
+function getCfiles(){
+	return tebasproject::folderListChildFiles("src", "*.c");
+}
+
+//get ofile path from its cfile
+function getOfile(tar, cfile){
+	tab parts = cfile.splitPath();
+	if parts.0 == "src"{
+		parts.0 = "obj/" + tar; 
+	}
+	if paths::getExtension(cfile) == ".c"{
+		parts.-1 = paths::getFilenameNoExtension(cfile) + ".o";
+		return parts.joinPath();
+	}
+	return 0;
+}
+
+function getDfile(ofile){
+	if paths::getExtension(ofile) == ".o"{
+		return paths::getDirectory(ofile) + "/" + paths::getFilenameNoExtension(ofile) + ".d";
+	}
+	return 0;
+}
+
+function ofileNeedsRegen(ofile, dfile){
+	//If it or its .d doesnt exist
+	if !tebasproject::fileExists(ofile) | !tebasproject::fileExists(dfile){
+		return 1;
+	}
+	
+	tab reqs = parseDfile(ofile, dfile);
+	
+	//If .d parsing fails
+	if reqs == -1{
+		return 1;
+	}
+	
+	tab ofileDate = tebasproject::fileLastWriteTime(ofile);
+	
+	//If any dependecy doesnt exist or is newer
+	foreach req @ reqs{
+		if !tebasproject::fileExists(req) | ofileDate.dateOlder(tebasproject::fileLastWriteTime(req)){
+			return 1;
+		}
+	}
+	
+	return 0;
+}
+
+//Compile
+function genOfile(tar, cfile, ofile, dfile){
+	tebasproject::folderCreate(paths::getDirectory(ofile));
+	
+	tab exitCode = tebasproject::runProcess(tebastemplate::getResource("gccPath"), "", "-Iinclude" + "-o" + ofile^ + "-MMD" + "-MF" + dfile^ + "-MT" + ofile^ + "-c" + cfile^ + readGccArgs(tar^));
+	
+	if exitCode != "0"{
+		error("gcc exit code: " + exitCode);
+	}
+	
+	return exitCode == "0";
+}
+
+//Assumes dfile exists. Returns table of requisites
+function parseDfile(ofile, dfile){
+	tab lines = joinLines(tebasproject::fileReadLines(dfile));
+	
+	foreach line @ lines{
+		tab a = line.split(":");
+		
+		if a.0.trim() == ofile{
+			return splitLine(a[1, length].join(":"));
+		}
+	}
+	
+	return -1;
+}
+
+//Join lines ending in \ like gnu does
+function joinLines(lines){
+	tab fin = [];
+	tab i = 0;
+	while i < lines{
+		tab line = lines[i];
+		if (line%.-1 == "\\") & (i + 1 < lines){
+			lines[i + 1] = line%[0, line%.length - 1] + " " + lines[i + 1];
+		}else{
+			fin += lines[i];
+		}
+		
+		i += 1;
+	}
+	return fin;
+}
+
+//read gcc.args file.
+// File structure is: target: arg1 arg2 ...
+//Also comments allowed
+//The structure this returns is [arg1, arg2, ...]
+function readGccArgs(target){
+	tab lines = tebasproject::fileReadLines("gcc.args");
+	
+	foreach line @ lines{
+		if line.trim()% <= 0 | line.trim()%.0 == "#"{ //Empty lines or Comments
+			continue;
+		}
+		
+		tab a = line.split(":");
+		tab tar = a.0.trim();
+		if tar == target{
+			return splitLine(a[1,length].join(":"));
+		}
+	}
+	
+	return [];
+}
+
+function splitLine(line){
+	tab inArg = 0;
+	tab inQuote = 0;
+	tab previousEscapeCode = 0;
+	
+	tab parts = [];
+	tab current = [];
+	
+	foreach c @ line%{
+		if !inQuote & c @ whitespace{
+			if inArg{
+				inArg = 0;
+				if previousEscapeCode{
+					current += "\\";
+					previousEscapeCode = 0;
+				}
+				parts += current^;
+				current = [];
+			}
+		}else{
+			if !previousEscapeCode{
+				if c == "\\"{
+					previousEscapeCode = 1;
+				}else if c == "\""{
+					inQuote = !inQuote;
+				}else{
+					current += c;
+				}
+			}else{
+				previousEscapeCode = 0;
+				if !(c == "\\" | c == "\""){
+					current += "\\";
+				}
+				current += c;
+			}
+			inArg = 1;
+		}
+	}
+	
+	if inArg{
+		if previousEscapeCode{
+			current += "\\";
+		}
+		parts += current^;
+	}
+	
+	return parts;
+}
+
+function splitPath(self){
+	return self.split(["/", "\\"]);
+}
+
+function joinPath(self){
+	return self.join("/");
+}
+
+//Date syntax. is self older than b?
+function dateOlder(self, b){
+	tab i = 0;
+	while i < self{
+		if stdnum::greater(self[i], b[i]){
+			return 0;
+		}else if stdnum::less(self[i], b[i]){
+			return 1;
+		}
+		i += 1;
+	}
+	return 0;
 }

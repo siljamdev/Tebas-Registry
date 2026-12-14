@@ -1,0 +1,11 @@
+import stdlib;
+import tebas;
+import tebasplugin;
+import tebasproject;
+
+if args.length != 0{
+	error("Expected 0 arguments");
+	exit;
+}
+
+tebasproject::runPluginScript(tebasplugin::name, "make", ["debug"]);

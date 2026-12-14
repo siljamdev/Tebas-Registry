@@ -1,2 +1,15 @@
--Wall
--Wextra
+# Tebas gcc template extra arguments file
+# Format:
+# target: arg1 arg2 arg3 "arg 4" ...
+# for a target and the additional gcc args
+
+# Default target
+default: -Wall -Wextra
+default.linker:
+
+# Debug target
+debug: -Wall -Wextra -O0 -g -DDEBUG
+debug.linker:
+
+# Release target. publish.linker isnt used by 'publish', add everything here
+publish: -Wall -Wextra -O2 -DNDEBUG -DRELEASE

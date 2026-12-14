@@ -23,7 +23,7 @@ print("");
 print("This template is used with dotnet to build c# projects");
 print("The source code .cs files are expected to go in src/");
 print("It will build into the releases/ folder when publishing, based on each line of the file releases/publish.args");
-print("publish.args structure (one entry per line):");
+print("publish.args structure (one entry per line, empty lines and comment lines starting with # allowed):");
 print("  <target> [argments]");
 print("Target is any dotnet runtime identifier (win-x64, linux-x64...) and the arguments will be added to the end of the publish command: dotnet publish /nologo /clp:NoSummary -c Release -r <target> --output releases/<version>/<target> [arguments]");
 print("version is the version set in the .csproj file with the <Version> tag");

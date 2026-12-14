@@ -10,3 +10,4 @@ if args.length != 0{
 }
 
 tebasproject::folderDelete("bin/");
+tebasproject::folderDelete("obj/");

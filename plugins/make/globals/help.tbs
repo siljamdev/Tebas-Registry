@@ -1,0 +1,27 @@
+import stdlib;
+import tebas;
+import tebasplugin;
+
+if args.length != 0{
+	error("Expected 0 arguments");
+	exit;
+}
+
+print(getName() + " plugin help");
+print("");
+print("Scripts:");
+print("  make [targets]    Runs 'make' with targets");
+print("  run               Runs 'make run'");
+print("  debug             Runs 'make debug'");
+print("  publish           Runs 'make publish'");
+print("Globals:");
+print("  config <key> <value>    Change the config. Use 'list' as key to get all valid keys, and 'see' to see the current config");
+print("  help    This help menu");
+print("");
+print("This plugin is used to build projects with GNU make.");
+print("");
+print("Compatibility:");
+print("To make your template compatible with this plugin, implement as needed the following properties:");
+print("  make.defaultMakefile: Should return a table where each element is a line to add to the Makefile file on init");
+print("");
+print("To make a template that works based on this plugin, clone the template 'maketbtem' and modify it");
