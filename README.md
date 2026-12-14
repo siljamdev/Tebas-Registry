@@ -14,7 +14,7 @@ Try to keep in mind the [design guidelines](https://github.com/siljamdev/Tebas/b
 - [devkitpro3ds](./templates/devkitpro3ds): Template that helps you create 3DS games with devkitPro
 - [dotnet](./templates/dotnet): Template that helps you create c# projects with dotnet
 - [fgrom](./templates/fgrom): Template that helps you create fragroom shaders
-- [gcc](./templates/gcc): Template that helps you create c projects with gcc
+- [gcc](./templates/gcc): Template to create c projects with gcc and incremental builds
 - [html](./templates/html): Template that helps you create web projects with html files
 - [python](./templates/python): Template that helps you create python projects
 - [tbplg](./templates/tbplg): Template that helps you create Tebas plugins
@@ -23,6 +23,7 @@ Try to keep in mind the [design guidelines](https://github.com/siljamdev/Tebas/b
 ## Available Plugins
 - [git](./plugins/git): Plugin that handles most git operations
 - [license](./plugins/license): Plugin that adds a LICENSE to your project
+- [make](./plugins/make): Plugin to build projects using GNU make
 - [projxp](./plugins/projxp): Project resources explorer
 - [sharedxp](./plugins/sharedxp): Shared resources explorer
 - [stats](./plugins/stats): Plugin that handles lines of code
