@@ -1,0 +1,3 @@
+import tebasproject;
+
+tebasproject::runPluginScript("make", "init", []);

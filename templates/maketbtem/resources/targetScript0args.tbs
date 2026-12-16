@@ -1,0 +1,8 @@
+import tebasproject;
+
+if args.length != 0{
+	error("Expected 0 arguments");
+	exit;
+}
+
+tebasproject::runPluginScript("make", "make", ["$$$TARGET$$$"]);

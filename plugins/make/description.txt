@@ -1,1 +1,1 @@
-Plugin to build projects using GNU make
+Build your projects with GNU make

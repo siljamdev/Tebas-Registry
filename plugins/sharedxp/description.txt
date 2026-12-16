@@ -1,1 +1,1 @@
-Shared resources explorer
+Tebas shared resources explorer

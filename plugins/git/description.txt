@@ -1,1 +1,1 @@
-Plugin that handles most git operations
+Handle .gitignore files and git repos

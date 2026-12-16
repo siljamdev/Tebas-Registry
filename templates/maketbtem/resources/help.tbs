@@ -1,0 +1,21 @@
+import stdlib;
+import tebas;
+import tebastemplate;
+
+if args.length != 0{
+	error("Expected 0 arguments");
+	exit;
+}
+
+print(getName() + " template help");
+print("");
+print("Scripts:");
+print("  build          Run 'make build' plugin script");
+print("  run            Run 'make run' plugin script");
+print("  debug          Run 'make debug' plugin script");
+print("  make [args]    Run 'make make [args]' plugin script");
+print("Globals:");
+print("  help    This help menu");
+print("");
+print("INFO");
+print("This template needs the 'make' plugin to work");

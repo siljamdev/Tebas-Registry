@@ -1,0 +1,5 @@
+import tebas;
+
+if !tebas::pluginInstalled("make"){
+	error("This template is used to create templates that use the 'make' plugin, which is not installed");
+}

@@ -1,0 +1,8 @@
+import tebasproject;
+
+tab files = tebasproject::folderListChildFiles("", ".tbplg");
+
+//delete all excess .tbplg
+foreach file @ files{
+	tebasproject::fileDelete(file);
+}

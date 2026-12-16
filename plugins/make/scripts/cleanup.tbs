@@ -1,0 +1,6 @@
+import stdlib;
+import tebas;
+import tebasplugin;
+import tebasproject;
+
+tebasproject::runPluginScript(tebasplugin::name, "make", ["cleanup"]);

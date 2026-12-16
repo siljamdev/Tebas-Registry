@@ -1,0 +1,36 @@
+import stdlib;
+import tebas;
+import tebasproject;
+import tebastemplate;
+import "scripts.add-target-script";
+
+folderCreate("scripts");
+folderCreate("globals");
+folderCreate("utils");
+folderCreate("resources");
+
+createFile("name.txt", tebasproject::getName());
+createFile("author.txt", tebastemplate::getResource("author"));
+createFile("description.txt", "");
+
+createFile("properties.tbs", tebastemplate::getResource("properties"));
+createFile("globals/help.tbs", tebastemplate::getResource("help"));
+createFile("globals/install.tbs", tebastemplate::getResource("install"));
+createFile("globals/info.tbs", tebastemplate::getResource("info"));
+
+createFile("scripts/init.tbs", tebastemplate::getResource("init"));
+createFile("scripts/build.tbs", targetScriptText("build"));
+createFile("scripts/run.tbs", targetScriptText("run"));
+createFile("scripts/debug.tbs", targetScriptText("debug"));
+createFile("scripts/cleanup.tbs", targetScriptText("cleanup"));
+createFile("scripts/make.tbs", tebastemplate::getResource("make"));
+
+createFile("resources/Makefile", tebastemplate::getResource("Makefile"));
+
+tebasproject::setResource("timesBuilt", "0");
+
+function createFile(path, content){
+	if(!tebasproject::fileExists(path)){
+		tebasproject::fileWrite(path, content);
+	}
+}

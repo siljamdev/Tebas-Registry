@@ -1,0 +1,6 @@
+import stdlib;
+import tebas;
+
+if !tebas::pluginInstalled("make"){
+	error("This template needs the 'make' plugin to work, which is not installed");
+}
