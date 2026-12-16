@@ -11,20 +11,21 @@ Try to keep in mind the [design guidelines](https://github.com/siljamdev/Tebas/b
 ---
 
 ## Available Templates
-- [devkitpro3ds](./templates/devkitpro3ds): Template that helps you create 3DS games with devkitPro
-- [dotnet](./templates/dotnet): Template that helps you create c# projects with dotnet
-- [fgrom](./templates/fgrom): Template that helps you create fragroom shaders
-- [gcc](./templates/gcc): Template to create c projects with gcc and incremental builds
-- [html](./templates/html): Template that helps you create web projects with html files
-- [python](./templates/python): Template that helps you create python projects
+- [devkitpro3ds](./templates/devkitpro3ds): Create 3DS games with devkitPro
+- [dotnet](./templates/dotnet): Create C# projects with dotnet SDK
+- [fgrom](./templates/fgrom): Create & run fragroom shaders
+- [gcc](./templates/gcc): c projects with incremental builds using gcc
+- [html](./templates/html): Create web projects with html files
+- [maketbtem](./templates/maketbtem): Template that helps you create Tebas templates that work with the make plugin
+- [python](./templates/python): Create & execute python projects
 - [tbplg](./templates/tbplg): Template that helps you create Tebas plugins
 - [tbtem](./templates/tbtem): Template that helps you create Tebas templates
 
 ## Available Plugins
-- [git](./plugins/git): Plugin that handles most git operations
-- [license](./plugins/license): Plugin that adds a LICENSE to your project
-- [make](./plugins/make): Plugin to build projects using GNU make
+- [git](./plugins/git): Handle .gitignore files and git repos
+- [license](./plugins/license): Add a LICENSE to your project
+- [make](./plugins/make): Build your projects with GNU make
 - [projxp](./plugins/projxp): Project resources explorer
-- [sharedxp](./plugins/sharedxp): Shared resources explorer
-- [stats](./plugins/stats): Plugin that handles lines of code
-- [unirun](./plugins/unirun): Universal run plugin
+- [sharedxp](./plugins/sharedxp): Tebas shared resources explorer
+- [stats](./plugins/stats): Visualize your projects stats
+- [unirun](./plugins/unirun): Universal run commands
