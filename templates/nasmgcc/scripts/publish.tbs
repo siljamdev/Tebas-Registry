@@ -1,0 +1,9 @@
+import tebas;
+import tebasproject;
+
+if args.length != 1{
+	error("Expected 1 argument: 'version'");
+	exit;
+}
+
+tebasproject::runPluginScript("make", "make", ["publish", ("VERSION=" + args.0)^]);

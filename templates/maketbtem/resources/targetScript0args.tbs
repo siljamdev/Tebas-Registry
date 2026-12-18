@@ -1,3 +1,4 @@
+import tebas;
 import tebasproject;
 
 if args.length != 0{

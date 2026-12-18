@@ -28,4 +28,4 @@ print("To make your template compatible with this plugin, implement as needed th
 print("  make.defaultMakefile: Should return a table where each element is a line to add to the Makefile file on init");
 print("                        It should add build (default), run, debug, publish and cleanup targets");
 print("");
-print("To make a template that works based on this plugin, clone the template 'maketbtem' and modify it");
+print("To make a template that works based on this plugin, use the template 'maketbtem'");

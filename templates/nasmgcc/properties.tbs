@@ -1,0 +1,39 @@
+import stdlib;
+import stdnum;
+import tebas;
+import tebasproject;
+import tebastemplate;
+
+getProperty(""); //Make sure the compiler does not remove the function
+
+export function getProperty(key){
+	if key == "stats.codeLines"{
+		tab total = "0";
+		
+		tab files = tebasproject::folderListChildFiles("src", "*.c");
+		files += tebasproject::folderListChildFiles("src", "*.asm");
+		files += tebasproject::folderListChildFiles("include", "*.h");
+		
+		foreach file @ files{
+			total = sum(total, max("0", tebasproject::fileReadLines(file).length.toNum()));
+		}
+		return total;
+	}
+	
+	if(key == "git.defaultGitignore"){
+		return tebastemplate::getResource("gitignore").splitLines();
+	}
+	
+	//Default makefile
+	if(key == "make.defaultMakefile"){
+		tab isWin = stdlib::os == "windows";
+		return tebastemplate::getResource("Makefile").replace(
+			["$$$NASM$$$", "$$$GCC$$$", "$$$PROGRAM$$$", "$$$NASM_FLAGS$$$", "$$$RMDIR$$$", "$$$MKDIR$$$", "$$$RUN$$$"],
+			[tebastemplate::getResource("nasmPath"), tebastemplate::getResource("gccPath"), tebasproject::name,
+			isWin ? "-f win64" : "-f elf64",
+			isWin ? "cmd /c if exist \"$(subst /,\\,$(1))\" rmdir /s /q \"$(subst /,\\,$(1))" : "rm -rf $(1)",
+			isWin ? "cmd /c if not exist \"$(subst /,\\,$(1))\" mkdir \"$(subst /,\\,$(1))\"" : "mkdir -p $(1)",
+			isWin ? "cmd /c \"$(subst /,\\,$(1))\" & echo Exit code: %ERRORLEVEL% & exit /b 0" : "./$(1); echo \"Exit code: $$?\"; exit 0"]
+		).splitLines();
+	}
+}

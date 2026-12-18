@@ -1,0 +1,5 @@
+import tebasproject;
+import "scripts.run";
+
+tab arg = args > 0 ? ("ARGS=\"" + args.separate() + "\"") : [];
+tebasproject::runPluginScript("make", "make", ["debug", arg^]);

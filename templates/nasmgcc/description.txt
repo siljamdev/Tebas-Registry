@@ -1,0 +1,1 @@
+Build x86 assembly with nasm and c with gcc using make

@@ -1,0 +1,16 @@
+import stdlib;
+import tebas;
+import tebastemplate;
+import tebasproject;
+
+tebasproject::runPluginScript("make", "init", []);
+
+tebasproject::folderCreate("src");
+tebasproject::folderCreate("include");
+
+tab files = tebasproject::folderListChildFiles("src", "*.c");
+if files.length <= 0{
+	if !tebasproject::fileExists("src/main.c"){
+		tebasproject::fileWrite("src/main.c", tebastemplate::getResource("program"));
+	}
+}

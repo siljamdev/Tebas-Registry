@@ -1,0 +1,16 @@
+import tebasproject;
+import tebas;
+
+tab arg = args > 0 ? ("ARGS=\"" + args.separate() + "\"") : [];
+tebasproject::runPluginScript("make", "make", ["run", arg^]);
+
+export function separate(self){
+	tab f = [];
+	foreach g @ self{
+		if f{
+			f += " ";
+		}
+		f += "\\\"" + g + "\\\"";
+	}
+	return f^;
+}
