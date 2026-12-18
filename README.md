@@ -17,6 +17,7 @@ Try to keep in mind the [design guidelines](https://github.com/siljamdev/Tebas/b
 - [gcc](./templates/gcc): c projects with incremental builds using gcc
 - [html](./templates/html): Create web projects with html files
 - [maketbtem](./templates/maketbtem): Template that helps you create Tebas templates that work with the make plugin
+- [nasmgcc](./templates/nasmgcc): Build x86 assembly with nasm and c with gcc using make
 - [python](./templates/python): Create & execute python projects
 - [tbplg](./templates/tbplg): Template that helps you create Tebas plugins
 - [tbtem](./templates/tbtem): Template that helps you create Tebas templates
