@@ -9,9 +9,8 @@ https://api.github.com/repos/siljamdev/Tebas/releases/latest \
 echo "Version found: $version"
 
 cat > "$readme" << EOF
-# Tebas Registry
+# Tebas Registry [![Publish](https://github.com/siljamdev/Tebas-Registry/actions/workflows/publish.yml/badge.svg)](https://github.com/siljamdev/Tebas-Registry/actions/workflows/publish.yml)  
 Official template & plugin registry for [Tebas](https://github.com/siljamdev/Tebas)  
-[![Publish](https://github.com/siljamdev/Tebas-Registry/actions/workflows/publish.yml/badge.svg)](https://github.com/siljamdev/Tebas-Registry/actions/workflows/publish.yml)  
 Built for Tebas $version  
 Use the link \`https://github.com/siljamdev/Tebas-Registry\` for Tebas option \`registry.url\`  
 Download files manually from the [Releases](https://github.com/siljamdev/Tebas-Registry/releases/latest)
