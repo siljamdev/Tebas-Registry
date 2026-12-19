@@ -53,12 +53,12 @@ debug: CPPFLAGS += -DDEBUG
 debug: CFLAGS += -O0 -g
 debug: ASFLAGS += -g
 debug: $(PROGRAM)
-	$(call run,$(PROGRAM) $(ARGS))
+	$(call run,$(PROGRAM),$(ARGS))
 
 run: build
-	$(call run,$(PROGRAM) $(ARGS))
+	$(call run,$(PROGRAM),$(ARGS))
 
-publish: CPPFLAGS += -DNDEBUG -DRELEASE
+publish: CPPFLAGS += -DNDEBUG -DRELEASE -DVERSION=\"$(VERSION)\"
 publish: CFLAGS += -O3
 publish: $(PROGRAM_RELEASE)
 
