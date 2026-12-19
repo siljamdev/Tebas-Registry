@@ -1,7 +1,7 @@
 import tebasproject;
 import tebas;
 
-tab arg = args > 0 ? ("ARGS=\"" + args.separate() + "\"") : [];
+tab arg = args > 0 ? ("ARGS=" + args.separate()) : [];
 tebasproject::runPluginScript("make", "make", ["run", arg^]);
 
 export function separate(self){
@@ -10,7 +10,7 @@ export function separate(self){
 		if f{
 			f += " ";
 		}
-		f += "\\\"" + g + "\\\"";
+		f += "\"" + g + "\"";
 	}
 	return f^;
 }

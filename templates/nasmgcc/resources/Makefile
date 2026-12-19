@@ -49,7 +49,8 @@ VERSION ?= 0.0.0
 # Default target
 build: $(PROGRAM)
 
-debug: CFLAGS += -O0 -g -DDEBUG
+debug: CPPFLAGS += -DDEBUG
+debug: CFLAGS += -O0 -g
 debug: ASFLAGS += -g
 debug: $(PROGRAM)
 	$(call run,$(PROGRAM) $(ARGS))
@@ -57,7 +58,8 @@ debug: $(PROGRAM)
 run: build
 	$(call run,$(PROGRAM) $(ARGS))
 
-publish: CFLAGS += -O3 -DNDEBUG -DRELEASE
+publish: CPPFLAGS += -DNDEBUG -DRELEASE
+publish: CFLAGS += -O3
 publish: $(PROGRAM_RELEASE)
 
 cleanup:
